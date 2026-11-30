@@ -1,7 +1,7 @@
 # Olist E-Commerce Order Delivery Analytics
 
 **Status:** Work in progress  
-**Author:** Farzana Asadi 
+**Author:** Farzana Asadi   
 **Course:** COMP-548DL – Big Data Management and Processing (University of Nicosia)  
 
 ## Overview
