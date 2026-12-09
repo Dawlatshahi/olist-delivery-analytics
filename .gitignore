@@ -9,3 +9,10 @@ __pycache__/
 *.zip
 *.docx
 *.pdf
+
+spark-warehouse/
+metastore_db/
+derby.log
+*.parquet
+output/
+.venv/
