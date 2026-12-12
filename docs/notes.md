@@ -12,3 +12,15 @@
 - 12 Dec, step 4: order_id has 99,441 rows and 99,441 unique values; 0 duplicates
 - 12 Dec, step 5: items file has 112,650 rows; inner join on order_id gives 112,650 rows
 - 12 Dec, step 6: average days from purchase to delivery = 12.4 for delivered orders; max = 210 (outlier)
+
+- 12 Dec, step M1: MongoDB 7.0.50 runs in Docker (container olist-mongo, port 27017); pymongo connects
+
+- 12 Dec, step M2: orders loaded into MongoDB (db olist, collection orders); 99,441 documents; example document checked
+- 12 Dec, step M3: MongoDB group by order_status; counts match Spark step 2 (99,441 total)
+
+- 12 Dec, M2 fix: pandas NaN became null (object cast before insert); 2,965 null delivery dates; M4 delivered-with-no-date query checked
+- 12 Dec, step M4: delivered orders with null delivery date = 8; matches Spark step 3
+- 12 Dec, step M5: find_one by order_id returns the expected document; first run 33.8 ms (no index)
+
+- 12 Dec, step M6: index on order_id. Without index: COLLSCAN, median 13.85 ms (50 random orders). With index: FETCH via IXSCAN, median 0.79 ms.
+- 12 Dec: MongoDB queries done: group by status (M3), null delivery date filter (M4), lookup by order_id (M5)
